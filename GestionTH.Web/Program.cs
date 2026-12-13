@@ -29,6 +29,9 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 // Construye la aplicación con todo lo registrado arriba.
 var app = builder.Build();
 
+// Siembra roles y usuario administrador si no existen (ver IdentitySeeder).
+await IdentitySeeder.SeedAsync(app.Services, app.Configuration);
+
 // ===== 2. PIPELINE HTTP (el orden importa: cada petición pasa por aquí en este orden) =====
 
 // En producción: página de error amigable y HSTS (obliga HTTPS en el navegador).
