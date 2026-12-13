@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="GestionTH.Application/GestionTH.Application.csproj" />
+  <Project Path="GestionTH.Domain/GestionTH.Domain.csproj" />
+  <Project Path="GestionTH.Infrastructure/GestionTH.Infrastructure.csproj" />
   <Project Path="GestionTH.Web/GestionTH.Web.csproj" />
 </Solution>
