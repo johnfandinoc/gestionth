@@ -1,11 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using GestionTH.Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace GestionTH.Infrastructure.Persistence;
 
-public class GestionThDbContext : DbContext
+public class GestionThDbContext : IdentityDbContext<ApplicationUser>
 {
     public GestionThDbContext(DbContextOptions<GestionThDbContext> options)
         : base(options) { }
-
-    // Aquí irán las tablas, ej: public DbSet<Empleado> Empleados => Set<Empleado>();
 }

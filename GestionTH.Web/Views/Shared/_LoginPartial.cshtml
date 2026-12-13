@@ -1,0 +1,36 @@
+﻿@* ===== _LoginPartial: menú de sesión en la barra superior ===== *@
+@using Microsoft.AspNetCore.Identity
+@using GestionTH.Infrastructure.Identity
+
+@* Inyectamos los servicios de Identity para saber si hay sesión iniciada *@
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        @* Usuario autenticado: saludo (enlace a "Mi cuenta") y botón de salir *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">
+                Hola, @User.Identity?.Name
+            </a>
+        </li>
+        <li class="nav-item">
+            @* El logout va por POST (formulario) por seguridad, no por un simple enlace *@
+            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                <button type="submit" class="nav-link btn btn-link text-dark">Cerrar sesión</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        @* Visitante sin sesión: enlaces a registro e inicio de sesión *@
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Register">Registrarse</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+        </li>
+    }
+</ul>
