@@ -1,33 +1,59 @@
-using GestionTH.Infrastructure;
-using GestionTH.Infrastructure.Persistence;
+// ===== Usings: importan las clases que vamos a usar =====
+using GestionTH.Infrastructure;               // AddInfrastructure (DbContext + PostgreSQL)
+using GestionTH.Infrastructure.Identity;      // ApplicationUser (nuestro usuario)
+using GestionTH.Infrastructure.Persistence;   // GestionThDbContext
+using Microsoft.AspNetCore.Identity;          // IdentityRole y opciones de Identity
 
+// Crea el "constructor" de la aplicación: lee appsettings, secretos de usuario, etc.
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// ===== 1. REGISTRO DE SERVICIOS (inyección de dependencias) =====
+
+// Habilita MVC: controladores + vistas Razor.
 builder.Services.AddControllersWithViews();
+
+// Registra el DbContext con PostgreSQL (definido en la capa Infrastructure).
 builder.Services.AddInfrastructure(builder.Configuration);
 
+// Registra Identity: usuarios, contraseñas, login y pantallas por defecto.
+builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+{
+    // No exigir confirmación por correo (no tenemos servidor de correo aún).
+    options.SignIn.RequireConfirmedAccount = false;
+    // Contraseña mínima de 8 caracteres.
+    options.Password.RequiredLength = 8;
+})
+    .AddRoles<IdentityRole>()                       // Activa roles: Empleado, Jefe, TalentoHumano.
+    .AddEntityFrameworkStores<GestionThDbContext>(); // Guarda usuarios y roles en PostgreSQL vía EF.
+
+// Construye la aplicación con todo lo registrado arriba.
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ===== 2. PIPELINE HTTP (el orden importa: cada petición pasa por aquí en este orden) =====
+
+// En producción: página de error amigable y HSTS (obliga HTTPS en el navegador).
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
-app.UseRouting();
+app.UseHttpsRedirection();   // Redirige http:// a https://
+app.UseRouting();            // Decide qué controlador/página atiende la URL
 
-app.UseAuthorization();
+app.UseAuthentication();     // 1º ¿Quién eres? (lee la cookie de sesión)
+app.UseAuthorization();      // 2º ¿Qué puedes hacer? (valida roles y permisos)
 
-app.MapStaticAssets();
+app.MapStaticAssets();       // Sirve CSS, JS e imágenes de wwwroot
 
+// Ruta por defecto de MVC: /Controlador/Acción/Id  → por defecto Home/Index
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+// Publica las Razor Pages de Identity (/Identity/Account/Login, Register, Logout...).
+app.MapRazorPages();
 
+// Arranca el servidor web.
 app.Run();
