@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\GestionTH.Application\GestionTH.Application.csproj" />
     <ProjectReference Include="..\GestionTH.Domain\GestionTH.Domain.csproj" />
   </ItemGroup>
