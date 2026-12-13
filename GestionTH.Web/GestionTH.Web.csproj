@@ -6,4 +6,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\GestionTH.Application\GestionTH.Application.csproj" />
+    <ProjectReference Include="..\GestionTH.Infrastructure\GestionTH.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>
