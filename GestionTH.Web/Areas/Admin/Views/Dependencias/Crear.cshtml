@@ -1,0 +1,21 @@
+﻿@model DependenciaFormDto
+@{
+    ViewData["Title"] = "Nueva dependencia";
+}
+
+<h2 class="mb-3">Nueva dependencia</h2>
+
+@* asp-action genera la URL y el token antiforgery oculto automáticamente *@
+<form asp-action="Crear" method="post" class="card card-body">
+    <partial name="_Formulario" model="Model" />
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+
+@* Validación en el navegador (antes de enviar) con las DataAnnotations del DTO *@
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

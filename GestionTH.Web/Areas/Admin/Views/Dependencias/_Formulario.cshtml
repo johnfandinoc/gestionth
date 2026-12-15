@@ -1,0 +1,34 @@
+﻿@* Campos compartidos por Crear y Editar *@
+@model DependenciaFormDto
+
+@* Muestra los errores generales (los de negocio que vienen del servicio) *@
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="Codigo" class="form-label"></label>
+        <input asp-for="Codigo" class="form-control" maxlength="20" autofocus />
+        <span asp-validation-for="Codigo" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-8">
+        <label asp-for="Nombre" class="form-label"></label>
+        <input asp-for="Nombre" class="form-control" maxlength="150" />
+        <span asp-validation-for="Nombre" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Sigla" class="form-label"></label>
+        <input asp-for="Sigla" class="form-control" maxlength="20" />
+        <span asp-validation-for="Sigla" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-8">
+        <label asp-for="DependenciaPadreId" class="form-label"></label>
+        @* ViewBag.Padres lo llena CargarPadresAsync en el controlador *@
+        <select asp-for="DependenciaPadreId" asp-items="ViewBag.Padres" class="form-select">
+            <option value="">— Ninguna (dependencia raíz) —</option>
+        </select>
+        <span asp-validation-for="DependenciaPadreId" class="text-danger small"></span>
+    </div>
+</div>

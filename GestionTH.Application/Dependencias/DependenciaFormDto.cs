@@ -13,6 +13,8 @@ public class DependenciaFormDto
     [StringLength(20, ErrorMessage = "El código no puede superar 20 caracteres.")]
     [RegularExpression(@"^[A-Za-z0-9\-]+$",
         ErrorMessage = "El código solo admite letras, números y guiones.")]
+
+    [Display(Name = "Código")]               // encima de Codigo
     public string Codigo { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "El nombre es obligatorio.")]
@@ -23,5 +25,6 @@ public class DependenciaFormDto
     public string? Sigla { get; set; }
 
     // Dependencia superior (opcional: null = dependencia raíz)
+    [Display(Name = "Dependencia superior")] // encima de DependenciaPadreId
     public int? DependenciaPadreId { get; set; }
 }

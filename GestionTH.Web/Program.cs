@@ -49,6 +49,13 @@ app.UseAuthorization();      // 2º ¿Qué puedes hacer? (valida roles y permiso
 
 app.MapStaticAssets();       // Sirve CSS, JS e imágenes de wwwroot
 
+// Rutas de Areas: /Admin/Dependencias/Index
+// Va ANTES de la ruta "default" porque las rutas se evalúan en orden.
+app.MapControllerRoute(
+        name: "areas",
+        pattern: "{area:exists}/{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
 // Ruta por defecto de MVC: /Controlador/Acción/Id  → por defecto Home/Index
 app.MapControllerRoute(
         name: "default",

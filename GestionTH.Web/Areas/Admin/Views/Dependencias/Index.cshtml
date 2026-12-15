@@ -1,0 +1,85 @@
+﻿@* El modelo es la lista de DTOs que devuelve el controlador *@
+@model List<DependenciaDto>
+@{
+    ViewData["Title"] = "Dependencias";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h2 class="mb-0">Dependencias</h2>
+        <small class="text-muted">Registros: @Model.Count</small>
+    </div>
+    <a asp-action="Crear" class="btn btn-primary">+ Nueva dependencia</a>
+</div>
+
+@* Mensajes de TempData (sobreviven a la redirección del POST) *@
+@if (TempData["Exito"] is string exito)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @exito
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @error
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">Aún no hay dependencias registradas.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Sigla</th>
+                    <th>Depende de</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var d in Model)
+                {
+                    <tr>
+                        <td>@d.Codigo</td>
+                        <td>@d.Nombre</td>
+                        <td>@(d.Sigla ?? "—")</td>
+                        <td>@(d.NombrePadre ?? "—")</td>
+                        <td>
+                            @if (d.Activa)
+                            {
+                                <span class="badge bg-success">Activa</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactiva</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <a asp-action="Editar" asp-route-id="@d.Id" class="btn btn-sm btn-outline-primary">Editar</a>
+
+                            @* Desactivar va en un formulario POST con token antiforgery.
+                               Un enlace GET nunca debe cambiar datos. *@
+                            @if (d.Activa)
+                            {
+                                <form asp-action="Desactivar" asp-route-id="@d.Id" method="post" class="d-inline"
+                                      onsubmit="return confirm('¿Desactivar la dependencia @d.Codigo?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Desactivar</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
