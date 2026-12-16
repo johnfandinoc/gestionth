@@ -70,9 +70,11 @@
                     <span class="menu-icono"><i class="bi bi-house"></i></span> Inicio
                 </a>
 
-                @* Solo roles autorizados ven Administración
-                   (el controlador TAMBIÉN lo verifica con [Authorize]) *@
-                @if (User.IsInRole(Roles.TalentoHumano))
+                @* Solo roles autorizados ven Administración.
+                   Roles.AdminTH es "SuperUsuario,AdministradorFuncional,TalentoHumano":
+                   Split(',') lo convierte en lista y Any(...) pregunta si el usuario tiene alguno.
+                   Ocultar el enlace es solo comodidad: el controlador TAMBIÉN lo verifica con [Authorize]. *@
+                @if (Roles.AdminTH.Split(',').Any(rol => User.IsInRole(rol)))
                 {
                     <span class="menu-titulo">Administración</span>
                     <a class="menu-item" asp-area="Admin" asp-controller="Dependencias" asp-action="Index">

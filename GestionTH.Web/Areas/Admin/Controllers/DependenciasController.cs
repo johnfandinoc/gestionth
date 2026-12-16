@@ -9,11 +9,11 @@ namespace GestionTH.Web.Areas.Admin.Controllers;
 /// <summary>
 /// Pantallas de administración de Dependencias.
 /// [Area]: pertenece al área Admin (URL /Admin/Dependencias).
-/// [Authorize]: solo entra Talento Humano; los demás reciben "Acceso denegado".
-/// (Cuando creemos SuperUsuario, lo agregamos aquí.)
+/// [Authorize]: entran SuperUsuario, AdministradorFuncional y TalentoHumano (Roles.AdminTH);
+/// cualquier otro rol recibe "Acceso denegado". Esta es la verificación que de verdad protege.
 /// </summary>
 [Area("Admin")]
-[Authorize(Roles = Roles.TalentoHumano)]
+[Authorize(Roles = Roles.AdminTH)]
 public class DependenciasController : Controller
 {
     private readonly IDependenciaService _servicio;
