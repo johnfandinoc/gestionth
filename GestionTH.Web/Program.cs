@@ -12,6 +12,16 @@ var builder = WebApplication.CreateBuilder(args);
 // Habilita MVC: controladores + vistas Razor.
 builder.Services.AddControllersWithViews();
 
+
+// Las páginas de Identity para crear cuenta quedan bloqueadas para todos.
+// Si alguien escribe la URL a mano, recibe "Acceso denegado".
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AuthorizeAreaPage("Identity", "/Account/Register", "Bloqueado");
+    options.Conventions.AuthorizeAreaPage("Identity", "/Account/RegisterConfirmation", "Bloqueado");
+    options.Conventions.AuthorizeAreaPage("Identity", "/Account/ExternalLogin", "Bloqueado");
+});
+
 // Registra el DbContext con PostgreSQL (definido en la capa Infrastructure).
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -42,6 +52,29 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();   // Redirige http:// a https://
+
+// ===== Registro público CERRADO =====
+// Register trae [AllowAnonymous], que ignora las políticas.
+// Por eso la cortamos aquí, antes de que llegue a Identity.
+string[] rutasBloqueadas =
+{
+    "/Identity/Account/Register",
+    "/Identity/Account/RegisterConfirmation",
+    "/Identity/Account/ExternalLogin"
+};
+
+app.Use(async (context, next) =>
+{
+    // StartsWithSegments no distingue mayúsculas: /REGISTER también queda bloqueada
+    if (rutasBloqueadas.Any(r => context.Request.Path.StartsWithSegments(r)))
+    {
+        // 404 "no existe": no le damos pistas a un atacante (aplica a GET y POST)
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return; // la petición se detiene aquí
+    }
+    await next(); // las demás rutas siguen normal
+});
+
 app.UseRouting();            // Decide qué controlador/página atiende la URL
 
 app.UseAuthentication();     // 1º ¿Quién eres? (lee la cookie de sesión)
