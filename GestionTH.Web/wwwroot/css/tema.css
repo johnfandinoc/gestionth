@@ -1,0 +1,68 @@
+﻿/* =========================================================
+   tema.css - Variables de color y componentes generales
+   Cambiando una variable cambia todo el sitio
+   ========================================================= */
+:root {
+    --navy: #121a3a; /* fondo oscuro principal */
+    --azul: #0a2a5e; /* degradados */
+    --petroleo: #0b5f78; /* acento secundario */
+    --menta: #2ee6a8; /* acento principal: líneas, activo, hover */
+    --fondo: #f3f5fa; /* fondo del contenido */
+    --borde: #dbe3ec;
+    --texto: #1e2235;
+    --radio: 18px;
+    --sombra: 0 8px 28px rgba(18, 26, 58, .08);
+    --degradado: linear-gradient(90deg, #121a3a 0%, #0a2a5e 55%, #0b5f78 100%);
+}
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+/* Tarjetas, tablas y alertas con esquinas redondeadas y sombra suave */
+.card, .alert {
+    border: 0;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.table {
+    background: #fff;
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+    .table thead th {
+        background: var(--navy);
+        color: #fff;
+        font-weight: 600;
+        border: 0;
+    }
+
+/* Botones */
+.btn {
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: var(--azul);
+    border-color: var(--azul);
+}
+
+    .btn-primary:hover {
+        background: var(--petroleo);
+        border-color: var(--petroleo);
+    }
+
+.form-control, .form-select {
+    border-radius: 12px;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--petroleo);
+        box-shadow: 0 0 0 .2rem rgba(46, 230, 168, .25);
+    }

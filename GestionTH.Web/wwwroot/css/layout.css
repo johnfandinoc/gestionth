@@ -1,0 +1,117 @@
+﻿/* =========================================================
+   layout.css - Barra superior, contenido y pie de página
+   ========================================================= */
+.app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra superior con degradado y línea menta abajo */
+.topbar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: .75rem 1.5rem;
+    background: var(--degradado);
+    color: #fff;
+}
+
+    .topbar::after { /* la línea menta de 3 px */
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: var(--menta);
+    }
+
+    .topbar a, .topbar .nav-link {
+        color: #fff;
+    }
+
+    .topbar .navbar-nav {
+        flex-direction: row;
+        gap: 1rem;
+    }
+/* login en una sola fila */
+.saludo {
+    opacity: .9;
+}
+
+/* Botón píldora MENÚ */
+.btn-menu {
+    height: 42px;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.3);
+    background: rgba(255,255,255,.08);
+    color: #fff;
+    font-weight: 600;
+    letter-spacing: .05em;
+    transition: .2s;
+}
+
+    .btn-menu:hover {
+        border-color: var(--menta);
+        color: var(--menta);
+    }
+
+/* Contenido: ya no lleva margen izquierdo, el menú flota */
+.contenido {
+    flex: 1;
+    padding: 2rem;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Pie con el mismo degradado y línea menta arriba */
+.pie {
+    position: relative;
+    text-align: center;
+    color: #fff;
+    padding: .9rem;
+    background: var(--degradado);
+}
+
+    .pie::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: var(--menta);
+    }
+
+.pie-punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--menta);
+}
+
+.pie-texto {
+    font-size: .78rem;
+    opacity: .75;
+}
+
+@media (max-width: 767.98px) {
+    .contenido {
+        padding: 1rem;
+    }
+}
+
+/* _LoginPartial usa "text-dark" (Bootstrap, con !important).
+   Lo sobrescribimos solo dentro de la barra para que se vea blanco */
+.topbar .text-dark {
+    color: #fff !important;
+}
+
+    .topbar .text-dark:hover {
+        color: var(--menta) !important;
+    }

@@ -1,0 +1,139 @@
+﻿/* =========================================================
+   menu-flotante.css - Menú lateral tipo "cápsula de vidrio"
+   Oculto por defecto; se muestra cuando .app tiene .menu-abierto
+   ========================================================= */
+.menu-flotante {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    bottom: 14px;
+    width: min(300px, 100vw - 28px);
+    z-index: 1050;
+    padding: 1.1rem;
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,.12);
+    /* Efecto vidrio: fondo semitransparente + desenfoque */
+    background: rgba(12, 22, 52, .78);
+    backdrop-filter: blur(28px);
+    color: #dfe6f5;
+    overflow-y: auto;
+    /* Escondido a la izquierda */
+    transform: translateX(-115%);
+    opacity: 0;
+    transition: transform .25s ease, opacity .25s ease;
+}
+
+.menu-abierto .menu-flotante {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Fondo oscuro detrás del menú */
+.menu-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(8, 12, 30, .35);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+
+.menu-abierto .menu-fondo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mientras el menú está abierto, el botón MENÚ se oculta */
+.menu-abierto .btn-menu {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Cabecera del menú: logo + botón cerrar */
+.menu-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+}
+
+.brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--menta);
+    color: var(--navy);
+}
+
+.btn-cerrar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 0;
+    background: rgba(255,255,255,.08);
+    color: #fff;
+}
+
+    .btn-cerrar:hover {
+        color: var(--menta);
+    }
+
+/* Ítems */
+.menu-titulo {
+    display: block;
+    margin: 1.1rem .4rem .4rem;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .55;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .45rem .5rem;
+    border-radius: 12px;
+    color: #dfe6f5;
+    text-decoration: none;
+    transition: .15s;
+}
+
+.menu-icono {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.07);
+}
+
+.menu-item:hover {
+    color: var(--menta);
+    background: rgba(255,255,255,.05);
+}
+/* Página actual (la marca js/menu.js) */
+.menu-item.menu-actual {
+    color: var(--menta);
+    background: rgba(46,230,168,.12);
+}
+
+    .menu-item.menu-actual .menu-icono {
+        background: var(--menta);
+        color: var(--navy);
+    }

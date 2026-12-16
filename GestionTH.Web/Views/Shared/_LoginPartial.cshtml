@@ -9,12 +9,6 @@
 <ul class="navbar-nav">
     @if (SignInManager.IsSignedIn(User))
     {
-        @* Usuario autenticado: saludo (enlace a "Mi cuenta") y botón de salir *@
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Manage/Index">
-                Hola, @User.Identity?.Name
-            </a>
-        </li>
         <li class="nav-item">
             @* El logout va por POST (formulario) por seguridad, no por un simple enlace *@
             <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
