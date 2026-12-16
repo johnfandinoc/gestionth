@@ -1,53 +1,101 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+﻿@* =====================================================================
+   _Layout.cshtml - Marco general de GestionTH (estilo oscuro)
+   - Barra superior con botón MENÚ y usuario
+   - Menú lateral flotante tipo "vidrio" (se abre/cierra con js/menu.js)
+   - @RenderBody() es donde se inyecta cada vista
+   ===================================================================== *@
+@using GestionTH.Domain.Constants
+<!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - GestionTH.Web</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] · GestionTH</title>
+
+    @* Bootstrap local *@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/GestionTH.Web.styles.css" asp-append-version="true" />
+    @* Íconos y fuente desde CDN *@
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    @* Nuestros estilos, en orden: variables → estructura → menú.
+       asp-append-version evita que el navegador muestre una versión vieja (caché) *@
+    <link rel="stylesheet" href="~/css/tema.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/menu-flotante.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">GestionTH.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+    @* El contenedor recibe la clase "menu-abierto" cuando el menú se abre *@
+    <div id="app" class="app">
+
+        @* ================= BARRA SUPERIOR ================= *@
+        <header class="topbar">
+            <button id="btnMenu" class="btn-menu" type="button"
+                    aria-controls="menuLateral" aria-expanded="false">
+                <i class="bi bi-list"></i> MENÚ
+            </button>
+
+            <div class="flex-grow-1"></div>
+
+            @* Saludo según la hora (lo calcula el servidor) *@
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                var hora = DateTime.Now.Hour;
+                var saludo = hora < 12 ? "Buenos días" : hora < 18 ? "Buenas tardes" : "Buenas noches";
+                <span class="saludo d-none d-md-inline">@saludo, <strong>@User.Identity.Name</strong></span>
+            }
+            <partial name="_LoginPartial" />
+        </header>
+
+        @* ================= MENÚ FLOTANTE ================= *@
+        @* Fondo oscuro detrás del menú: clic aquí lo cierra *@
+        <div id="menuFondo" class="menu-fondo"></div>
+
+        <aside id="menuLateral" class="menu-flotante" aria-label="Menú principal">
+            <div class="menu-cabecera">
+                <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-logo"><i class="bi bi-people-fill"></i></span>
+                    GestionTH
+                </a>
+                <button id="btnCerrarMenu" class="btn-cerrar" type="button" aria-label="Cerrar menú">
+                    <i class="bi bi-chevron-left"></i>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-
-                    @* Menú de sesión (Registrarse / Iniciar sesión / Hola, usuario) *@
-                    <partial name="_LoginPartial" />
-
-                </div>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+
+            <nav class="menu">
+                <span class="menu-titulo">General</span>
+                <a class="menu-item" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="menu-icono"><i class="bi bi-house"></i></span> Inicio
+                </a>
+
+                @* Solo roles autorizados ven Administración
+                   (el controlador TAMBIÉN lo verifica con [Authorize]) *@
+                @if (User.IsInRole(Roles.TalentoHumano))
+                {
+                    <span class="menu-titulo">Administración</span>
+                    <a class="menu-item" asp-area="Admin" asp-controller="Dependencias" asp-action="Index">
+                        <span class="menu-icono"><i class="bi bi-diagram-3"></i></span> Dependencias
+                    </a>
+                }
+            </nav>
+        </aside>
+
+        @* ================= CONTENIDO ================= *@
+        <main class="contenido">
             @RenderBody()
         </main>
+
+        <footer class="pie">
+            <span class="pie-punto"></span> <strong>GestionTH</strong>
+            <div class="pie-texto">&copy; @DateTime.Now.Year · Proyecto de portafolio con datos ficticios</div>
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - GestionTH.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </div>
-    </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/menu.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

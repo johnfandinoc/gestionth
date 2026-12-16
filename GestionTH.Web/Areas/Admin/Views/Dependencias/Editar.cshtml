@@ -1,0 +1,20 @@
+﻿@model DependenciaFormDto
+@{
+    ViewData["Title"] = "Editar dependencia";
+}
+
+<h2 class="mb-3">Editar dependencia</h2>
+
+@* asp-route-id lleva el Id en la URL: /Admin/Dependencias/Editar/5 *@
+<form asp-action="Editar" asp-route-id="@ViewBag.Id" method="post" class="card card-body">
+    <partial name="_Formulario" model="Model" />
+
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
