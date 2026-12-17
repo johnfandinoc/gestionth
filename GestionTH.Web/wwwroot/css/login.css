@@ -1,0 +1,93 @@
+﻿/* ===== Login con tarjeta de vidrio (mismo estilo oscuro del sistema) ===== */
+
+/* Fondo: degradado azul marino a pantalla completa, tarjeta centrada */
+.login-fondo {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: linear-gradient(135deg, #0b1a33 0%, #13294b 50%, #1d3b66 100%);
+    color: #fff;
+}
+
+/* Tarjeta de "vidrio": semitransparente y con desenfoque del fondo */
+.login-tarjeta {
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem 2rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px); /* Safari */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Círculo con las iniciales (logo ficticio) */
+.login-logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 0.75rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #0b1a33;
+    background: var(--menta, #3ddc97); /* la menta de tema.css; si no existe, usa este color */
+}
+
+.login-titulo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.login-subtitulo {
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Etiquetas y cajas de texto claras sobre el vidrio */
+.login-tarjeta .form-label,
+.login-tarjeta .form-check-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.login-tarjeta .form-control {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+}
+
+    .login-tarjeta .form-control:focus {
+        background: rgba(255, 255, 255, 0.18);
+        border-color: var(--menta, #3ddc97);
+        box-shadow: 0 0 0 0.2rem rgba(61, 220, 151, 0.25);
+        color: #fff;
+    }
+
+/* Botón principal en menta */
+.login-boton {
+    background: var(--menta, #3ddc97);
+    color: #0b1a33;
+    font-weight: 600;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem;
+}
+
+    .login-boton:hover {
+        filter: brightness(1.08);
+        color: #0b1a33;
+    }
+
+.login-pie {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+}

@@ -1,0 +1,62 @@
+﻿@model GestionTH.Web.Models.LoginViewModel
+@{
+    // Sin el _Layout general: el login es una pantalla limpia, sin menú ni barra
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar sesión - GestionTH</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tema.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body class="login-fondo">
+
+    <main class="login-tarjeta">
+        <!-- Encabezado con el nombre del sistema (ficticio) -->
+        <div class="text-center mb-4">
+            <div class="login-logo">TH</div>
+            <h1 class="login-titulo">GestionTH</h1>
+            <p class="login-subtitulo">Sistema de Talento Humano</p>
+        </div>
+
+        <!-- asp-action arma la URL y agrega el token antifalsificación automáticamente -->
+        <form asp-action="IniciarSesion" method="post" novalidate>
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <!-- Errores generales (ej. "No fue posible iniciar sesión") -->
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label"></label>
+                <!-- autocomplete ayuda al gestor de contraseñas del navegador -->
+                <input asp-for="Correo" class="form-control" autocomplete="username" autofocus />
+                <span asp-validation-for="Correo" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Contrasena" class="form-label"></label>
+                <input asp-for="Contrasena" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Contrasena" class="text-danger small"></span>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="Recordarme" class="form-check-input" />
+                <label asp-for="Recordarme" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn login-boton w-100">Ingresar</button>
+        </form>
+
+        <p class="login-pie">¿Olvidaste tu contraseña? Comunícate con el administrador del sistema.</p>
+    </main>
+
+    <!-- Validación en el navegador (mismos mensajes del modelo, sin recargar) -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

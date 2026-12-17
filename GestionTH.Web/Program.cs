@@ -12,16 +12,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Habilita MVC: controladores + vistas Razor.
 builder.Services.AddControllersWithViews();
 
-
-// Las páginas de Identity para crear cuenta quedan bloqueadas para todos.
-// Si alguien escribe la URL a mano, recibe "Acceso denegado".
-builder.Services.AddRazorPages(options =>
-{
-    options.Conventions.AuthorizeAreaPage("Identity", "/Account/Register", "Bloqueado");
-    options.Conventions.AuthorizeAreaPage("Identity", "/Account/RegisterConfirmation", "Bloqueado");
-    options.Conventions.AuthorizeAreaPage("Identity", "/Account/ExternalLogin", "Bloqueado");
-});
-
 // Registra el DbContext con PostgreSQL (definido en la capa Infrastructure).
 builder.Services.AddInfrastructure(builder.Configuration);
 
@@ -51,6 +41,23 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()                       // Activa roles: Empleado, Jefe, TalentoHumano.
     .AddEntityFrameworkStores<GestionThDbContext>(); // Guarda usuarios y roles en PostgreSQL vía EF.
 
+// ===== Cookie de sesión =====
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    // Nuestras pantallas, en vez de las de Identity
+    options.LoginPath = "/Account/IniciarSesion";        // si no ha iniciado sesión
+    options.LogoutPath = "/Account/CerrarSesion";
+    options.AccessDeniedPath = "/Account/AccesoDenegado"; // si no tiene el rol
+
+    options.Cookie.Name = "GestionTH.Auth";                     // nombre propio, no revela la tecnología
+    options.Cookie.HttpOnly = true;                             // JavaScript no puede leerla (protege de XSS)
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;    // solo viaja por HTTPS
+    options.Cookie.SameSite = SameSiteMode.Strict;              // no se envía desde otros sitios (CSRF)
+
+    options.ExpireTimeSpan = TimeSpan.FromMinutes(30); // 30 min sin actividad = sesión cerrada
+    options.SlidingExpiration = true;                  // cada clic renueva los 30 min
+});
+
 // Construye la aplicación con todo lo registrado arriba.
 var app = builder.Build();
 
@@ -68,14 +75,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();   // Redirige http:// a https://
 
-// ===== Registro público CERRADO =====
-// Register trae [AllowAnonymous], que ignora las políticas.
-// Por eso la cortamos aquí, antes de que llegue a Identity.
+// ===== Pantallas de Identity CERRADAS =====
+// Ya no usamos ninguna página de Identity: login, salida y acceso denegado son nuestros.
+// Bloqueamos todo lo que empiece por /Identity (registro, Manage, DeletePersonalData...).
 string[] rutasBloqueadas =
 {
-    "/Identity/Account/Register",
-    "/Identity/Account/RegisterConfirmation",
-    "/Identity/Account/ExternalLogin"
+    "/Identity"
 };
 
 app.Use(async (context, next) =>

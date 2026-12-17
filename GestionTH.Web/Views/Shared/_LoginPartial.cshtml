@@ -10,19 +10,17 @@
     @if (SignInManager.IsSignedIn(User))
     {
         <li class="nav-item">
-            @* El logout va por POST (formulario) por seguridad, no por un simple enlace *@
-            <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
-                  asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
-                <button type="submit" class="nav-link btn btn-link text-dark">Cerrar sesión</button>
-            </form>
+            @* POST a nuestro CerrarSesion. area = "" para que funcione también desde /Admin *@
+            @using (Html.BeginForm("CerrarSesion", "Account", new { area = "" }, FormMethod.Post, true, new { @class = "d-inline" }))
+            {
+                <button type="submit" class="nav-link btn btn-link ">Cerrar sesión</button>
+            }
         </li>
     }
     else
     {
-        @* Visitante sin sesión: enlaces a inicio de sesión *@
-
         <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+            <a class="nav-link " asp-area="" asp-controller="Account" asp-action="IniciarSesion">Iniciar sesión</a>
         </li>
     }
 </ul>
