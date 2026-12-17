@@ -28,10 +28,25 @@ builder.Services.AddInfrastructure(builder.Configuration);
 // Registra Identity: usuarios, contraseñas, login y pantallas por defecto.
 builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 {
-    // No exigir confirmación por correo (no tenemos servidor de correo aún).
+    // ===== Inicio de sesión =====
+    // Por ahora no exigimos confirmar el correo: los usuarios los crea el administrador.
     options.SignIn.RequireConfirmedAccount = false;
-    // Contraseña mínima de 8 caracteres.
-    options.Password.RequiredLength = 8;
+
+    // ===== Contraseñas fuertes (recomendación OWASP) =====
+    options.Password.RequiredLength = 12;          // mínimo 12 caracteres
+    options.Password.RequireUppercase = true;      // al menos una MAYÚSCULA
+    options.Password.RequireLowercase = true;      // al menos una minúscula
+    options.Password.RequireDigit = true;          // al menos un número
+    options.Password.RequireNonAlphanumeric = true;// al menos un símbolo (!, #, $...)
+    options.Password.RequiredUniqueChars = 5;      // evita cosas como "Aaaaaaaaaa1!"
+
+    // ===== Bloqueo por intentos fallidos =====
+    options.Lockout.MaxFailedAccessAttempts = 5;                       // 5 intentos malos...
+    options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15); // ...= 15 min bloqueado
+    options.Lockout.AllowedForNewUsers = true;                         // aplica también a usuarios nuevos
+
+    // ===== Usuario =====
+    options.User.RequireUniqueEmail = true;        // no puede haber dos cuentas con el mismo correo
 })
     .AddRoles<IdentityRole>()                       // Activa roles: Empleado, Jefe, TalentoHumano.
     .AddEntityFrameworkStores<GestionThDbContext>(); // Guarda usuarios y roles en PostgreSQL vía EF.
