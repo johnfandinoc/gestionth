@@ -3,6 +3,7 @@ using GestionTH.Infrastructure;               // AddInfrastructure (DbContext + 
 using GestionTH.Infrastructure.Identity;      // ApplicationUser (nuestro usuario)
 using GestionTH.Infrastructure.Persistence;   // GestionThDbContext
 using Microsoft.AspNetCore.Identity;          // IdentityRole y opciones de Identity
+using GestionTH.Web.Seguridad;
 
 // Crea el "constructor" de la aplicación: lee appsettings, secretos de usuario, etc.
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Habilita MVC: controladores + vistas Razor.
 builder.Services.AddControllersWithViews();
+
+// Políticas de autorización con nombre
+builder.Services.AddPoliticasGestionTH();
 
 // Registra el DbContext con PostgreSQL (definido en la capa Infrastructure).
 builder.Services.AddInfrastructure(builder.Configuration);

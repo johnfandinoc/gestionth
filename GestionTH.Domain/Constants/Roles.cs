@@ -26,10 +26,5 @@ public static class Roles
     public static readonly string[] Todos =
         { SuperUsuario, AdministradorFuncional, TalentoHumano, Jefe, Empleado };
 
-    // Para [Authorize(Roles = ...)]: separados por coma significa "cualquiera de estos".
-    // Administración de usuarios y roles:
-    public const string Administradores = SuperUsuario + "," + AdministradorFuncional;
 
-    // Módulos de Talento Humano (dependencias, empleados...):
-    public const string AdminTH = SuperUsuario + "," + AdministradorFuncional + "," + TalentoHumano;
 }
